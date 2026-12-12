@@ -62,6 +62,13 @@ links to from the UI.
 Automatically dismisses the adblock-detection banner on howtogeek.com and shows a brief toast
 confirming it did so.
 
+### `youtube-shorts-no-autoadvance.user.js`
+Stops YouTube Shorts from jumping to another short when the current one finishes. By default the
+short pauses on its last frame (press play to restart it); set `MODE = 'loop'` at the top of the
+script to restore the old looping behaviour instead. Works through the Shorts player's own API
+(`setShortsAutoAdvancedEnabled`, `setLoopVideo`, `pauseVideo`) — pausing the `<video>` element
+directly isn't enough, as YouTube tracks playback itself and advances regardless.
+
 ## Development
 
 There's no build, lint, or test tooling — these are plain userscripts loaded directly by
