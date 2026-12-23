@@ -41,6 +41,15 @@ Hides the "✨ Get Pro" item Flickr adds to the top navigation menu for free acc
 single CSS rule at `document-start`, so the item never flashes up during page load and stays hidden
 however Flickr re-renders the menu — no polling or DOM watching needed.
 
+### `flickr-photo-page-pro-layout.user.js`
+Gives free accounts (and logged-out visitors) the Pro-style photo page: no side panel to the right
+of the photo, the photo centred across the full width, and the details (title, description, stats,
+camera info, map) beneath it above the comments. Flickr already renders that layout's elements and
+switches to it itself below 1080px wide; the script applies the same switch at every width with
+CSS, so no nodes are moved. It also sets Flickr's `sidebarWidth` config value to 0 so the photo is
+sized for the freed width. It matches the whole site so that it's already loaded when you click
+through to a photo, but its styles only apply on a photo page that has the side panel.
+
 ### `flickr-safety-level-indicator.user.js`
 On a Flickr photo page, prefixes the photo title with a coloured square badge — `S` green, `M`
 amber, `R` red — so you can see the photo's safety level without scrolling down to the metadata
