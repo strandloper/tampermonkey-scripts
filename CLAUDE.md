@@ -22,6 +22,17 @@ There are no build/lint/test commands. To develop or verify a change:
    scraping/mutation logic — reload the target URL(s) from the script's `@match` list and check
    behavior directly.
 
+## Git workflow
+
+Never develop a userscript directly on `main`:
+
+1. Before the first edit, create a branch for the work (e.g. `flickr-photo-page-pro-layout`, or
+   `update-<script-name>` for a change to an existing script).
+2. Commit on that branch after every change, so any step can be reverted from git.
+3. When the user is happy with the result, squash-merge the branch into `main` so that `main`
+   gets exactly one commit per new userscript, or one per update to a userscript. Then delete the
+   branch.
+
 ## File naming
 
 Scripts follow `<site>-<feature>.user.js` (e.g. `flickr-tag-filter.user.js`). The one exception,
