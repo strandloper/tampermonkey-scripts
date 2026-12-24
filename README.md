@@ -74,6 +74,15 @@ Adds a "Tags" link to the end of a Flickr profile's subnav menu (About | Photost
 Faves | Galleries | Groups), linking to that profile's tags page — a page Flickr itself no longer
 links to from the UI.
 
+### `flickr-zoom-allow-right-click.user.js`
+Lets you right-click the zoomed photo you get by clicking a photo on its page, so the browser's
+own image menu ("Save image as…", "Copy image", …) is available without enabling a right-click
+extension. Flickr blocks it two ways: it covers the image with a transparent
+`facade-of-protection-zoom` span and makes the image ignore the mouse, and its newer viewer (the
+one with the size picker) also cancels the `contextmenu` event. The script undoes the first with
+CSS and the second with a capture-phase listener that keeps Flickr's handler from running for
+right-clicks on the image. It also stops native image dragging, so click-and-drag still pans.
+
 ### `howtogeek-adblock-dismisser.js`
 Automatically dismisses the adblock-detection banner on howtogeek.com and shows a brief toast
 confirming it did so.
