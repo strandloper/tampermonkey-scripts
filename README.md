@@ -64,6 +64,13 @@ below the image. Reads the level from Flickr's own `safety-value` span, which is
 client-side, and re-applies itself when you page between photos. Untitled photos get the badge
 alongside a greyed "Untitled" placeholder, since Flickr renders no title element for them at all.
 
+### `flickr-skip-download-interstitial.user.js`
+Skips the "Preparing your download" popup that free accounts get after picking a size from a
+photo's download menu. The popup holds an advert slot and a countdown before the download starts,
+and stays open afterwards. Each size in the menu is already a plain download link; the script stops
+Flickr's click handler from cancelling it, so the browser downloads the file immediately. Sizes
+shown with a lock icon are left to Flickr.
+
 ### `flickr-tag-filter.user.js`
 On a Flickr user's tags page, adds a toggle button that hides every tag except a chosen allow-list.
 The allow-list can be edited in place (`PLACEHOLDER_TAGS`) or loaded from a remote JSON endpoint
