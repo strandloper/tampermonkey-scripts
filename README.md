@@ -64,6 +64,13 @@ below the image. Reads the level from Flickr's own `safety-value` span, which is
 client-side, and re-applies itself when you page between photos. Untitled photos get the badge
 alongside a greyed "Untitled" placeholder, since Flickr renders no title element for them at all.
 
+### `flickr-search-no-ad-rows.user.js`
+Removes the wide blank gaps that appear every few rows in Flickr search results and tag pages
+(`/photos/<user>/tags/<tag>/`) on a free account when an ad blocker hides the adverts. Flickr's
+photo layout reserves full-width advert rows there, and the photos are positioned around them, so
+hiding the advert leaves its row empty. The script makes Flickr's "can show a search-page ad"
+check return false as the app starts, so the rows are never reserved and the photos flow together.
+
 ### `flickr-skip-download-interstitial.user.js`
 Skips the "Preparing your download" popup that free accounts get after picking a size from a
 photo's download menu. The popup holds an advert slot and a countdown before the download starts,
