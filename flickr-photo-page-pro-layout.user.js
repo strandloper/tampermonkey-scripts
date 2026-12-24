@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flickr Photo Page Pro Layout
 // @namespace    https://example.local/flickr-photo-page-pro-layout
-// @version      1.0
+// @version      1.1
 // @description  Restores the Pro-style photo page layout for free accounts: no side panel, photo centred across the full width, details and then comments beneath it.
 // @author       you
 // @match        https://www.flickr.com/*
@@ -83,29 +83,43 @@
         }
     }
 
+    // An inline script assigns window.YUI_config during parsing, before
+    // Flickr's app reads it. Catch that assignment and patch the value.
+    //
+    // Other scripts here (flickr-no-photo-nav-ads) set the same kind of
+    // trap. Whichever runs second must hand the value on to the first's
+    // trap rather than replace it, or the first one's patch is silently
+    // lost.
     function patchConfig() {
-        if (window.YUI_config) {
+        const previous = Object.getOwnPropertyDescriptor(window, 'YUI_config');
+
+        if (previous && 'value' in previous) {
             // Already assigned (the script ran late). YUI may not have
             // copied it yet, so patching it now is still worth doing.
-            zeroSidebarWidth(window.YUI_config);
+            zeroSidebarWidth(previous.value);
             return;
         }
 
-        // An inline script assigns window.YUI_config during parsing.
-        // Catch that assignment, patch the value, then turn it back into
-        // a plain property so nothing else sees a difference.
         Object.defineProperty(window, 'YUI_config', {
             configurable: true,
             enumerable: true,
-            get() { return undefined; },
+            get() {
+                return previous && previous.get ? previous.get.call(window) : undefined;
+            },
             set(value) {
                 zeroSidebarWidth(value);
-                Object.defineProperty(window, 'YUI_config', {
-                    configurable: true,
-                    enumerable: true,
-                    writable: true,
-                    value
-                });
+                if (previous && previous.set) {
+                    // Put the earlier trap back and let it take the value.
+                    Object.defineProperty(window, 'YUI_config', previous);
+                    window.YUI_config = value;
+                } else {
+                    Object.defineProperty(window, 'YUI_config', {
+                        configurable: true,
+                        enumerable: true,
+                        writable: true,
+                        value
+                    });
+                }
             }
         });
     }
