@@ -41,6 +41,13 @@ Hides the "✨ Get Pro" item Flickr adds to the top navigation menu for free acc
 single CSS rule at `document-start`, so the item never flashes up during page load and stays hidden
 however Flickr re-renders the menu — no polling or DOM watching needed.
 
+### `flickr-no-photo-nav-ads.user.js`
+Stops Flickr showing an advert in place of a photo (and locking navigation for a few seconds) when
+you step between photos with the arrow keys or the `<` `>` buttons on a free account. Flickr shows
+one once a per-photo-view counter reaches a threshold from its page config; the script sets every
+threshold out of reach as the page loads, so the ad is never inserted. Matches the whole site
+because Flickr is a single-page app.
+
 ### `flickr-photo-page-pro-layout.user.js`
 Gives free accounts (and logged-out visitors) the Pro-style photo page: no side panel to the right
 of the photo, the photo centred across the full width, and the details (title, description, stats,
