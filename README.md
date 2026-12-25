@@ -41,6 +41,12 @@ Hides the "✨ Get Pro" item Flickr adds to the top navigation menu for free acc
 single CSS rule at `document-start`, so the item never flashes up during page load and stays hidden
 however Flickr re-renders the menu — no polling or DOM watching needed.
 
+### `flickr-hide-nav-ad-banner.user.js`
+Removes the advert banner ("Upgrade to Flickr Pro to hide these ads") that sometimes appears above
+Flickr's navigation bar on a free account. Also resets the CSS variable Flickr uses to reserve the
+banner's height, so the navigation bar sticks to the top of the window when scrolling instead of
+floating below an empty gap. CSS only, injected at `document-start`.
+
 ### `flickr-no-photo-nav-ads.user.js`
 Stops Flickr showing an advert in place of a photo (and locking navigation for a few seconds) when
 you step between photos with the arrow keys or the `<` `>` buttons on a free account. Flickr shows
